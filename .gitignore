@@ -1,0 +1,22 @@
+# Obsidian: per-device UI state and cache (keep the notes, not the workspace layout)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.obsidian/plugins/
+.trash/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and temp files
+*.swp
+*.tmp
+*~
+
+# Secrets: never commit credentials
+*.pem
+*.key
+*.pfx
+*.env

@@ -1,0 +1,36 @@
+{
+	"nodes":[
+		{"id":"cf089f60a26d2519","type":"group","x":-90,"y":930,"width":340,"height":340,"color":"4","label":"VLAN 10 · SERVER · 10.0.10.0/24"},
+		{"id":"6ea595c3ba1ad167","type":"group","x":290,"y":930,"width":340,"height":340,"color":"6","label":"VLAN 20 · PKI · 10.0.20.0/24"},
+		{"id":"e99d73140fde03fd","type":"group","x":670,"y":930,"width":340,"height":340,"color":"5","label":"VLAN 30 · EMPLOYEES · 10.0.30.0/24"},
+		{"id":"69fb6d92193eeec4","type":"group","x":1050,"y":930,"width":340,"height":340,"label":"VLAN 99 · LAN (admin) · 10.0.40.0/24"},
+		{"id":"6ffdb974418ac331","type":"group","x":960,"y":370,"width":340,"height":220,"color":"2","label":"DMZ · 10.0.50.0/24 · untagged"},
+		{"id":"0aa8ecbacb582162","x":9,"y":292,"width":250,"height":60,"type":"text","text":""},
+		{"id":"d5d3db1765287eef","type":"text","text":"# Enterprise AD & PKI lab\nGNS3 + VirtualBox · Windows Server 2022\n\nHub: [[Enterprise Active Directory & PKI Infrastructure]]\nDetails: [[Lab Architecture]] · [[Network Overview]] · [[Windows Server Overview]]","x":-90,"y":-60,"width":520,"height":150},
+		{"id":"8a04744caa2093ec","type":"text","text":"## ☁️ Internet\nVMware NAT · VMnet8\n`192.168.91.0/24`","x":500,"y":-60,"width":300,"height":140,"color":"5"},
+		{"id":"599e41d8cd8cf1ea","type":"text","text":"## MikroTik CHR\nRouterOS 7.24.6 · edge router\nether1 WAN `192.168.91.131` (DHCP)\nether2 `192.168.100.1/30`\n[[MikroTik CHR]]","x":500,"y":160,"width":300,"height":150,"color":"2"},
+		{"id":"8f51ef3b9040a527","type":"text","text":"## OPNsense 25.7\nFirewall · inter-VLAN routing\nWAN `192.168.100.2/30`\nDHCP relay (VLAN 30, 99) · Unbound DNS\n[[OPNsense Firewall]]","x":500,"y":390,"width":300,"height":170,"color":"1"},
+		{"id":"43b36d42e7f8e60b","type":"text","text":"## MikroTik CRS328\nRouterOS 7.8 · L2 switch\nTrunk ad0: VLAN 10/20/30/99\nAccess ports per VLAN\n[[CRS328 Switch]]","x":500,"y":650,"width":300,"height":150,"color":"3"},
+		{"id":"b92f3b97433c7c7b","type":"text","text":"**DC01** `10.0.10.11`\nAD DS · DNS · Global Catalog\nDHCP — **active**\n[[02 DC01 - Forest Creation]]","x":-70,"y":980,"width":300,"height":120,"color":"4"},
+		{"id":"ef420dc2f37fe12d","type":"text","text":"**DC02** `10.0.10.12`\nAD DS · DNS · Global Catalog\nDHCP — **standby**\n[[03 DC02 - Second Domain Controller]]","x":-70,"y":1140,"width":300,"height":120,"color":"4"},
+		{"id":"63a9f0ea7bb98050","type":"text","text":"**RootPKI** (offline root CA)\n`10.0.20.x` static\n*planned*","x":310,"y":980,"width":300,"height":120,"color":"6"},
+		{"id":"32d72713167aa8cc","type":"text","text":"**IssuePKI** (online issuing CA)\n`10.0.20.x` static\n*planned*","x":310,"y":1140,"width":300,"height":120,"color":"6"},
+		{"id":"2567a5ec9705eb7a","type":"text","text":"**Webserver**\n`10.0.50.x` (static)\nPublished via CHR dstnat","x":980,"y":430,"width":300,"height":100,"color":"2"},
+		{"id":"a9f7e97965d6cf79","type":"text","text":"**Client01**\nDHCP `10.0.30.100–200`","x":690,"y":980,"width":300,"height":120,"color":"5"},
+		{"id":"9ab62b5ef34a9854","type":"text","text":"**Client02**\nDHCP `10.0.30.100–200`","x":690,"y":1140,"width":300,"height":120,"color":"5"},
+		{"id":"84983664a1a81435","type":"text","text":"**Webterm**\nadmin shell · reaches the OPNsense GUI","x":1070,"y":980,"width":300,"height":120},
+		{"id":"73f50c9f17291ce9","type":"text","text":"OPNsense GUI listens here\n`10.0.40.1`\nDHCP via relay","x":1070,"y":1140,"width":300,"height":120}
+	],
+	"edges":[
+		{"id":"e4e0312c059186cd","fromNode":"8a04744caa2093ec","fromSide":"bottom","toNode":"599e41d8cd8cf1ea","toSide":"top","label":"DHCP · masquerade"},
+		{"id":"704232552cc32c18","fromNode":"599e41d8cd8cf1ea","fromSide":"bottom","toNode":"8f51ef3b9040a527","toSide":"top","label":"192.168.100.0/30"},
+		{"id":"74ca25c504a5dafa","fromNode":"8f51ef3b9040a527","fromSide":"bottom","toNode":"43b36d42e7f8e60b","toSide":"top","color":"1","label":"802.1Q trunk (10/20/30/99)"},
+		{"id":"a09ec3e96ac8d4f1","fromNode":"8f51ef3b9040a527","fromSide":"right","toNode":"6ffdb974418ac331","toSide":"left","color":"2","label":"vtnet2 · untagged"},
+		{"id":"ab2be1053de18034","fromNode":"43b36d42e7f8e60b","fromSide":"bottom","toNode":"cf089f60a26d2519","toSide":"top","label":"access VLAN 10"},
+		{"id":"aebd9de63015d415","fromNode":"43b36d42e7f8e60b","fromSide":"bottom","toNode":"6ea595c3ba1ad167","toSide":"top","label":"access VLAN 20"},
+		{"id":"5b8531034220b43b","fromNode":"43b36d42e7f8e60b","fromSide":"bottom","toNode":"e99d73140fde03fd","toSide":"top","label":"access VLAN 30"},
+		{"id":"e41e6356a33c5d0a","fromNode":"43b36d42e7f8e60b","fromSide":"bottom","toNode":"69fb6d92193eeec4","toSide":"top","label":"access VLAN 99"},
+		{"id":"e1f71c71417f7064","fromNode":"b92f3b97433c7c7b","fromSide":"bottom","toNode":"ef420dc2f37fe12d","toSide":"top","fromEnd":"arrow","label":"AD + DNS replication · DHCP failover"},
+		{"id":"6f856c9807e48247","fromNode":"8f51ef3b9040a527","fromSide":"left","toNode":"cf089f60a26d2519","toSide":"left","color":"1","label":"DHCP relay → DC01 + DC02"}
+	]
+}
